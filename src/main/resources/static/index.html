@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calcolatrice Semplice</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 2rem; }
+    .card { max-width: 520px; border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+    label { display:block; margin-top: .75rem; }
+    input[type="number"] { width: 100%; padding: .5rem; font-size: 1rem; }
+    button { margin-top: 1rem; padding: .6rem 1rem; font-size: 1rem; cursor: pointer; }
+    .results { margin-top: 1rem; background: #fafafa; border: 1px solid #eee; border-radius: 6px; padding: .75rem; }
+    .row { display: flex; justify-content: space-between; padding: .25rem 0; border-bottom: 1px dashed #eee; }
+    .row:last-child { border-bottom: none; }
+    .err { color: #b00020; font-weight: 600; }
+    footer { margin-top: 2rem; color: #666; font-size: .9rem; }
+    code { background: #f3f3f3; padding: 0 .25rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Calcolatrice</h1>
+  <p>Inserisci due numeri e ottieni i risultati delle operazioni principali.</p>
+
+  <div class="card">
+    <label for="num1">Numero 1</label>
+    <input id="num1" type="number" step="any" placeholder="Es. 12.5" />
+
+    <label for="num2">Numero 2</label>
+    <input id="num2" type="number" step="any" placeholder="Es. 3" />
+
+    <button id="calcola">Calcola</button>
+
+    <div id="output" class="results" hidden>
+      <div class="row"><span>Somma</span><strong id="somma"></strong></div>
+      <div class="row"><span>Sottrazione</span><strong id="sottrazione"></strong></div>
+      <div class="row"><span>Moltiplicazione</span><strong id="moltiplicazione"></strong></div>
+      <div class="row"><span>Divisione</span><strong id="divisione"></strong></div>
+    </div>
+    <div id="errore" class="err" hidden></div>
+  </div>
+
+  <footer>
+    API disponibile anche via URL: <code>/math/calc?num1=&lt;A&gt;&amp;num2=&lt;B&gt;</code>
+  </footer>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+    el('calcola').addEventListener('click', async () => {
+      el('errore').hidden = true;
+      el('output').hidden = true;
+
+      const n1 = el('num1').value;
+      const n2 = el('num2').value;
+
+      if (n1 === '' || n2 === '') {
+        el('errore').textContent = 'Inserisci entrambi i numeri.';
+        el('errore').hidden = false;
+        return;
+      }
+
+      try {
+        const url = `/math/calc?num1=${encodeURIComponent(n1)}&num2=${encodeURIComponent(n2)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        el('somma').textContent = data.somma;
+        el('sottrazione').textContent = data.sottrazione;
+        el('moltiplicazione').textContent = data.moltiplicazione;
+        el('divisione').textContent = data.divisione;
+
+        el('output').hidden = false;
+      } catch (e) {
+        el('errore').textContent = 'Si è verificato un errore durante il calcolo: ' + e.message;
+        el('errore').hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
