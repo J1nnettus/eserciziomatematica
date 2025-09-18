@@ -3,30 +3,17 @@ package com.example.matematica;
 import java.util.Locale;
 import java.util.Scanner;
 
-/**
- * Semplice calcolatrice da terminale con due modalità:
- * - Modalità comandi (non interattiva): passare operazione e numeri come argomenti.
- *   Esempi:
- *     java -cp target\\matematica-*.jar com.example.matematica.ConsoleCalculator somma 5 3
- *     java -cp target\\matematica-*.jar com.example.matematica.ConsoleCalculator add 5 3
- *     java -cp target\\matematica-*.jar com.example.matematica.ConsoleCalculator mult 5 3
- *     java -cp target\\matematica-*.jar com.example.matematica.ConsoleCalculator div 10 2
- *     java -cp target\\matematica-*.jar com.example.matematica.ConsoleCalculator tutte 10 0
- * - Modalità interattiva: lanciare senza argomenti e seguire il menu.
- */
+
 public class ConsoleCalculator {
 
     public static void main(String[] args) {
-        // Forziamo il punto come separatore decimale per evitare problemi con le localizzazioni
+
         Locale.setDefault(Locale.US);
 
-        // Se sono stati passati argomenti, esegui in modalità "comandi"
         if (args != null && args.length >= 3) {
             runArgsMode(args);
             return;
         }
-
-        // Altrimenti entra in modalità interattiva a menu
         runInteractiveMode();
     }
 
